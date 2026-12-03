@@ -1,5 +1,10 @@
 # @lsndrs/logger
 
+[![npm version](https://img.shields.io/npm/v/@lsndrs/logger)](https://www.npmjs.com/package/@lsndrs/logger)
+[![npm downloads](https://img.shields.io/npm/dm/@lsndrs/logger)](https://www.npmjs.com/package/@lsndrs/logger)
+[![license](https://img.shields.io/npm/l/@lsndrs/logger)](LICENSE)
+[![node](https://img.shields.io/node/v/@lsndrs/logger)](https://www.npmjs.com/package/@lsndrs/logger)
+
 A [NestJS](https://nestjs.com/) `LoggerService` built on [pino](https://github.com/pinojs/pino). It writes structured JSON logs, and it attaches request-scoped fields (a request id, a user id) to every log entry written inside a context, without passing a logger or those fields through every call.
 
 ## Requirements
