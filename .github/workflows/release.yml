@@ -19,7 +19,6 @@ concurrency:
 
 jobs:
   release:
-    # a manual run can pick any branch, but only main may publish
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
@@ -61,7 +60,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # skips versions that are already on npm
       - name: Publish missing versions
         if: github.event_name == 'workflow_dispatch'
         run: npx nx release publish
