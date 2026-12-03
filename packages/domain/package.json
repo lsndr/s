@@ -1,6 +1,6 @@
 {
   "name": "@lsndrs/domain",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Building blocks for DDD-style domain models: aggregate roots, value objects and domain errors, plus an ESLint rule.",
   "keywords": [
     "ddd",
