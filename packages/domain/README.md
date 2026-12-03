@@ -1,5 +1,10 @@
 # @lsndrs/domain
 
+[![npm version](https://img.shields.io/npm/v/@lsndrs/domain)](https://www.npmjs.com/package/@lsndrs/domain)
+[![npm downloads](https://img.shields.io/npm/dm/@lsndrs/domain)](https://www.npmjs.com/package/@lsndrs/domain)
+[![license](https://img.shields.io/npm/l/@lsndrs/domain)](LICENSE)
+[![node](https://img.shields.io/node/v/@lsndrs/domain)](https://www.npmjs.com/package/@lsndrs/domain)
+
 Lightweight building blocks for DDD-style domain models: aggregate roots that collect domain events, value objects, domain errors, and an ESLint rule that keeps state-recovery constructors out of business code. It has no runtime dependencies.
 
 ## Requirements

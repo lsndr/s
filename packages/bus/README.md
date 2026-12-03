@@ -1,5 +1,10 @@
 # @lsndrs/bus
 
+[![npm version](https://img.shields.io/npm/v/@lsndrs/bus)](https://www.npmjs.com/package/@lsndrs/bus)
+[![npm downloads](https://img.shields.io/npm/dm/@lsndrs/bus)](https://www.npmjs.com/package/@lsndrs/bus)
+[![license](https://img.shields.io/npm/l/@lsndrs/bus)](LICENSE)
+[![node](https://img.shields.io/node/v/@lsndrs/bus)](https://www.npmjs.com/package/@lsndrs/bus)
+
 Event bus for [NestJS](https://nestjs.com/): transport agnostic, with outbox support and high observability.
 
 ## Features
