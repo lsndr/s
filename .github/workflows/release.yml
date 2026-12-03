@@ -3,6 +3,8 @@ name: Release
 on:
   push:
     branches: [main]
+  # publishes versions that are tagged but missing from npm after a failed publish
+  workflow_dispatch:
 
 env:
   HUSKY: 0
@@ -17,6 +19,8 @@ concurrency:
 
 jobs:
   release:
+    # a manual run can pick any branch, but only main may publish
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     permissions:
@@ -52,9 +56,15 @@ jobs:
       - run: npx nx run-many -t build
 
       - name: Release
+        if: github.event_name == 'push'
         run: npx nx release --yes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # skips versions that are already on npm
+      - name: Publish missing versions
+        if: github.event_name == 'workflow_dispatch'
+        run: npx nx release publish
 
       # nx release can't attach files, and the dashboards are not in the
       # published package. The tag points at HEAD only when bus was released.
