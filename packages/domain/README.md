@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/npm/l/@lsndrs/domain)](LICENSE)
 [![node](https://img.shields.io/node/v/@lsndrs/domain)](https://www.npmjs.com/package/@lsndrs/domain)
 
-Lightweight building blocks for DDD-style domain models: aggregate roots that collect domain events, value objects, domain errors, and an ESLint rule that keeps state-recovery constructors out of business code. It has no runtime dependencies.
+Lightweight building blocks for DDD-style domain models: entities, aggregate roots that collect domain events, value objects, domain errors, and an ESLint rule that keeps state-recovery constructors out of business code. It has no runtime dependencies.
 
 ## Requirements
 
@@ -18,9 +18,35 @@ Lightweight building blocks for DDD-style domain models: aggregate roots that co
 npm install @lsndrs/domain
 ```
 
+## Entity
+
+An entity is an object defined by its identity rather than by its value: an order item stays the same item when its quantity changes.
+
+```typescript
+import { Entity, type EntityState } from '@lsndrs/domain';
+
+interface OrderItemState extends EntityState<string> {
+  quantity: number;
+}
+
+class OrderItem extends Entity<OrderItemState> {
+  public static create(id: string, quantity: number): OrderItem {
+    OrderItem.assert(quantity > 0, 'invalid_quantity');
+
+    return new OrderItem({ id, quantity });
+  }
+}
+
+const item = OrderItem.create('item-1', 1);
+
+item.id; // => 'item-1'
+```
+
 ## Aggregate root
 
 An aggregate is a cluster of related objects that must stay consistent together, for example an order and its items. The aggregate root is the single entry point to that cluster: outside code never changes the inner objects directly, it calls behaviour on the root, and the root decides whether the change is allowed.
+
+An aggregate root is an [entity](#entity), so `AggregateRoot<S>` also requires an `id` in its state and has the `id` getter.
 
 This solves two problems:
 
@@ -30,10 +56,9 @@ This solves two problems:
 New aggregates are created through static factories that validate their input and raise events. The public constructor does no validation and is only for restoring an aggregate from persisted state; see [ESLint rule](#eslint-rule).
 
 ```typescript
-import { AggregateRoot } from '@lsndrs/domain';
+import { AggregateRoot, type EntityState } from '@lsndrs/domain';
 
-interface OrderState {
-  id: string;
+interface OrderState extends EntityState<string> {
   items: string[];
 }
 
@@ -107,7 +132,7 @@ throw new DomainError('User', 'not_found');
 
 ## Domain object
 
-`DomainObject<S>` is the base class of `AggregateRoot` and `ValueObject`, and you can extend it directly for other domain concepts, such as entities that live inside an aggregate. It keeps the object's state in a `protected state` field and provides `assert(expression, key)`, available as an instance and as a static method, for enforcing invariants. A failed assertion throws a [`DomainError`](#domain-errors) whose `owner` is the class name, and the call narrows the type of `expression` like a TypeScript assertion function.
+`DomainObject<S>` is the base class of [`Entity`](#entity) (and so of `AggregateRoot`) and `ValueObject`, and you can extend it directly for other domain concepts. It keeps the object's state in a `protected state` field and provides `assert(expression, key)`, available as an instance and as a static method, for enforcing invariants. A failed assertion throws a [`DomainError`](#domain-errors) whose `owner` is the class name, and the call narrows the type of `expression` like a TypeScript assertion function.
 
 The public constructor takes the state as is, with no validation. It is meant only for recreating an instance from persisted state (a repository or mapper). Create new instances through a static factory that validates its input, as in the examples above.
 
